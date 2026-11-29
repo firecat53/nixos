@@ -2,8 +2,8 @@
   description = "System configurations";
 
   inputs = {
-    nixpkgs-unstable.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz";
-    nixpkgs.url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.xz";
+    nixpkgs-unstable.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
+    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
 
     disko.url = "github:nix-community/disko";
     disko.inputs.nixpkgs.follows = "nixpkgs";
@@ -11,10 +11,12 @@
     sops-nix.url = "github:Mic92/sops-nix";
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";
 
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    # Back to release-26.11 once that branch exists
+    home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
-    catppuccin.url = "github:catppuccin/nix/release-26.05";
+    # Back to release-26.11 once that branch exists
+    catppuccin.url = "github:catppuccin/nix";
 
     # Upstream targets nixos-unstable (needs go_1_26)
     chroncal.url = "github:DouglasdeMoura/chroncal";

@@ -13,7 +13,6 @@
       "quiet"
       "udev.log_level=3"
     ];
-    initrd.verbose = false;
   };
 
   # Fonts

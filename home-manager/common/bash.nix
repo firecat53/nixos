@@ -71,8 +71,8 @@
     enable = true;
     enableBashIntegration = true;
     defaultCommand = "fd --type d --hidden --follow --exclude .git -E .cache -E .nvm -E .cargo -E .local/src -E .local/srv/git -E .vscode-oss -E .local/lib -E .vagrant.d -E .local/share/containers -E .nix-defexpr -E .nix-profile -E .local/state";
-    changeDirWidgetCommand = "fd --type d --hidden --follow --exclude .git -E .cache -E .nvm -E .cargo -E .local/src -E .local/srv/git -E .vscode-oss -E .local/lib -E .vagrant.d -E .local/share/containers -E .nix-defexpr -E .nix-profile -E .local/state";
-    fileWidgetCommand = "fd --type d --hidden --follow --exclude .git -E .cache -E .nvm -E .cargo -E .local/src -E .local/srv/git -E .vscode-oss -E .local/lib -E .vagrant.d -E .local/share/containers -E .nix-defexpr -E .nix-profile -E .local/state";
+    changeDirWidget.command = "fd --type d --hidden --follow --exclude .git -E .cache -E .nvm -E .cargo -E .local/src -E .local/srv/git -E .vscode-oss -E .local/lib -E .vagrant.d -E .local/share/containers -E .nix-defexpr -E .nix-profile -E .local/state";
+    fileWidget.command = "fd --type d --hidden --follow --exclude .git -E .cache -E .nvm -E .cargo -E .local/src -E .local/srv/git -E .vscode-oss -E .local/lib -E .vagrant.d -E .local/share/containers -E .nix-defexpr -E .nix-profile -E .local/state";
     tmux.enableShellIntegration = true;
     tmux.shellIntegrationOptions = [ "-d 40%" ];
   };

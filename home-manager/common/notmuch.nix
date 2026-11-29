@@ -39,15 +39,17 @@ in
 
   programs.notmuch = {
     enable = true;
-    # unread/flagged/replied/draft/deleted come from the maildir flags instead
-    new.tags = [ "new" ];
-    new.ignore = [
-      ".stfolder"
-      ".stignore"
-      ".stversions"
-      "/.*[.]syncthing[.].*[.]tmp$/"
-    ];
-    search.excludeTags = excludeTags;
+    settings = {
+      # unread/flagged/replied/draft/deleted come from the maildir flags instead
+      new.tags = [ "new" ];
+      new.ignore = [
+        ".stfolder"
+        ".stignore"
+        ".stversions"
+        "/.*[.]syncthing[.].*[.]tmp$/"
+      ];
+      search.exclude_tags = excludeTags;
+    };
     # Folder-derived tags, re-synced every run so moved mail is retagged
     hooks.postNew =
       lib.concatStrings (

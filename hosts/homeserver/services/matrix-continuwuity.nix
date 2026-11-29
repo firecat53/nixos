@@ -1,8 +1,5 @@
 # Continuwuity Matrix homeserver (public via the VPS, see vps/services/proxy-net.nix)
-{
-  pkgs,
-  ...
-}:
+{ ... }:
 let
   domain = "firecat53.net";
   fqdn = "matrix.${domain}";
@@ -18,8 +15,6 @@ in
 {
   services.matrix-continuwuity = {
     enable = true;
-    # The default 0.5.x is marked insecure (SEC8); 26.x carries the fix
-    package = pkgs.matrix-continuwuity_latest;
     settings.global = {
       server_name = domain;
       # Served by continuwuity itself on both hosts (routers below)

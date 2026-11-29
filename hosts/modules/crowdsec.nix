@@ -5,8 +5,6 @@
 # (the tunnel endpoints) and a few app-client false positives.
 {
   config,
-  lib,
-  pkgs,
   ...
 }:
 let
@@ -24,7 +22,9 @@ in
       ];
       parsers = [ "crowdsecurity/whitelists" ];
     };
-    localConfig = {
+    # Group-readable Traefik access log
+    extraGroups = [ "traefik" ];
+    settings = {
       parsers.s02Enrich = [
         {
           name = "firecat53/whitelists";
@@ -87,58 +87,18 @@ in
           };
         }
       ];
-    };
-    settings = {
-      general.api.server = {
-        enable = true;
-        listen_uri = "127.0.0.1:8095"; # 8080 is taken on both hosts
+      config = {
+        # Pre-26.11 module's data dir: keeps the DB, hub and both API registrations
+        config_paths.data_dir = "/var/lib/crowdsec/state";
+        api.server = {
+          listen_uri = "127.0.0.1:8095"; # 8080 is taken on both hosts
+          online_client.credentials_path = "/var/lib/crowdsec/state/online_api_credentials.yaml";
+        };
       };
-      lapi.credentialsFile = "/var/lib/crowdsec/state/local_api_credentials.yaml";
-      capi.credentialsFile = "/var/lib/crowdsec/state/online_api_credentials.yaml";
     };
   };
 
   services.crowdsec-firewall-bouncer.enable = true;
-
-  # Workarounds for the nixpkgs modules, all fixed by NixOS/nixpkgs#535319
-  # (targeting 26.11, renames options) -- drop this block once it lands:
-  # - crowdsec's setup runs `machine add` before `capi register`, and the
-  #   former fails if the CAPI credentials file doesn't exist yet
-  # - the bouncer-register unit runs bare cscli, which reads /etc/crowdsec/config.yaml
-  # - bouncer-register lists crowdsec in its DynamicUser StateDirectory, which
-  #   moves /var/lib/crowdsec under /var/lib/private where crowdsec can't reach it
-  systemd.services.crowdsec-capi-creds = {
-    before = [ "crowdsec.service" ];
-    requiredBy = [ "crowdsec.service" ];
-    serviceConfig.Type = "oneshot";
-    script =
-      let
-        creds = config.services.crowdsec.settings.capi.credentialsFile;
-      in
-      ''
-        install -d -o crowdsec -g crowdsec -m 0750 "$(dirname ${creds})"
-        [ -e ${creds} ] || install -o crowdsec -g crowdsec -m 0600 /dev/null ${creds}
-      '';
-  };
-  environment.etc."crowdsec/config.yaml".source =
-    (pkgs.formats.yaml { }).generate "crowdsec.yaml"
-      config.services.crowdsec.settings.general;
-  # - the bouncer requires bouncer-register but isn't ordered after it
-  systemd.services.crowdsec-firewall-bouncer.after = [ "crowdsec-firewall-bouncer-register.service" ];
-  # Local parsers/scenarios change files under /etc but not the unit, so
-  # crowdsec would keep running the old ones
-  systemd.services.crowdsec.restartTriggers = [
-    (builtins.toJSON config.services.crowdsec.localConfig)
-  ];
-  # update-hub reloads crowdsec as the unprivileged crowdsec user, which polkit
-  # denies, and the unit has no ExecReload anyway; "+" restarts it as root
-  # (still unfixed in unstable)
-  systemd.services.crowdsec-update-hub.serviceConfig.ExecStartPost =
-    lib.mkForce "+systemctl try-restart crowdsec.service";
-  systemd.services.crowdsec-firewall-bouncer-register.serviceConfig = {
-    StateDirectory = lib.mkForce "crowdsec-firewall-bouncer-register";
-    ReadWritePaths = [ "/var/lib/crowdsec" ];
-  };
 
   # JSON access log for crowdsec, readable via the traefik group
   services.traefik.staticConfigOptions.accessLog = {
@@ -151,7 +111,6 @@ in
     LogsDirectory = "traefik";
     LogsDirectoryMode = "0750";
   };
-  users.users.${config.services.crowdsec.user}.extraGroups = [ "traefik" ];
 
   services.logrotate.settings.traefik-access = {
     files = traefikLog;

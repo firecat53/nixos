@@ -60,8 +60,8 @@ in
       mark_old = "no";
       markers = "no";
       menu_scroll = "yes";
-      # search.excludeTags only applies to the notmuch CLI; neomutt needs its own
-      nm_exclude_tags = ''"${lib.concatStringsSep "," config.programs.notmuch.search.excludeTags}"'';
+      # search.exclude_tags only applies to the notmuch CLI; neomutt needs its own
+      nm_exclude_tags = ''"${lib.concatStringsSep "," config.programs.notmuch.settings.search.exclude_tags}"'';
       # Return whole threads from a vfolder query, not just the matches
       nm_query_type = ''"threads"'';
       pager_context = "1";

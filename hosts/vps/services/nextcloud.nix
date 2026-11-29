@@ -5,7 +5,6 @@
   ...
 }:
 {
-  sops.secrets.nextcloud-admin-password = { };
   users.users.nextcloud.extraGroups = [
     "users"
     "msmtp"
@@ -24,8 +23,6 @@
     database.createLocally = true;
     configureRedis = true;
     config = {
-      adminuser = "firecat53";
-      adminpassFile = "${config.sops.secrets.nextcloud-admin-password.path}";
       dbtype = "mysql";
     };
     settings = {

@@ -17,13 +17,6 @@ in
     enable = true;
   };
 
-  virtualisation.containers.storage.settings = {
-    storage = {
-      graphroot = "/var/lib/containers/storage";
-      runroot = "/run/containers/storage";
-    };
-  };
-
   environment.shellAliases = {
     pps = "podman ps --format 'table {{ .Names }}\t{{ .Status }}' --sort names";
     pclean = "podman ps -a | grep -v 'CONTAINER\|_config\|_data\|_run' | cut -c-12 | xargs podman rm 2>/dev/null";
