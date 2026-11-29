@@ -226,13 +226,7 @@
 
   # Homeserver services only exposed on the LAN — no *.firecat53.me proxy, no
   # Authelia entry; lan-proxy.nix still generates their routers/services.
-  lanOnly = {
-    yt = {
-      # pinchflat
-      lan = "yt.lan.firecat53.net";
-      port = 8945;
-    };
-  };
+  lanOnly = { };
 
   # Services hosted locally on the VPS (reached via localhost).
   vps = {

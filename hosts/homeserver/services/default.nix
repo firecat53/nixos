@@ -25,7 +25,6 @@
     ./peggy.nix
     ./permissions.nix
     ./phanpy.nix
-    ./pinchflat.nix
     ./postgresql.nix
     ./qbittorrent.nix
     ./radarr.nix

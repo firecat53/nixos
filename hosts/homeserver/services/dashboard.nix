@@ -51,11 +51,6 @@ let
           icon = "jellyfin.svg";
         }
         {
-          label = "Pinchflat";
-          url = "https://yt.lan.firecat53.net"; # LAN only (not exposed at .me)
-          icon = "pinchflat.png";
-        }
-        {
           label = "qBittorrent";
           url = me "qbt";
           icon = "qbittorrent.svg";
