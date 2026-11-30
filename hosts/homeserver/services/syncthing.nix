@@ -22,7 +22,7 @@
       };
       devices = {
         "scott-cell" = {
-          id = "6LDX7IF-D2MWKOW-APU3AUX-WXNBWFG-PNIUAPB-QKTWZHF-7MKLPBI-M6E6AQE";
+          id = "5ECQFGX-7OGBBCS-EJFITIV-F7SHLU6-AOJYTNE-CT3RJK6-7KAIOLF-JKEMJAS";
         };
         "scott-laptop" = {
           id = "ERJHQAD-KWQH5ZJ-CAV3ZFL-IR6ECOQ-EHVL7GY-6MY5A5M-IORUVXI-NSBYOQE";
