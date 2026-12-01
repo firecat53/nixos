@@ -20,6 +20,11 @@ in
     serversTransports.wg-homeserver-net = {
       serverName = "firecat53.net";
       insecureSkipVerify = true;
+      # Same dead-connection pings as wg-homeserver (proxy-me.nix)
+      forwardingTimeouts = {
+        readIdleTimeout = "30s";
+        pingTimeout = "15s";
+      };
     };
     routers.firecat53-net = {
       rule = builtins.concatStringsSep " || " (map (h: "Host(`${h}`)") hosts);

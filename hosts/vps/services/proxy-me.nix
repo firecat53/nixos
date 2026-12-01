@@ -71,6 +71,12 @@ in
       # (e.g. the homeserver's self-signed default cert before ACME issuance).
       wg-homeserver = {
         insecureSkipVerify = true;
+        # Ping idle HTTP/2 conns so ones black-holed by a router restart are
+        # dropped in seconds instead of hanging requests until TCP gives up
+        forwardingTimeouts = {
+          readIdleTimeout = "30s";
+          pingTimeout = "15s";
+        };
       };
     };
     routers =
