@@ -220,7 +220,7 @@ def insert_workout(text: str, d: date, time: str, exercises: str, intensity: str
 # --- hydroponics/log.md insertion ---------------------------------------------
 
 FILL_RE = re.compile(r"^## Fill (\d+) [-—] (\d{4}-\d{2}-\d{2})")
-NUM_RE = re.compile(r"^\d+(\.\d+)?$")
+NUM_RE = re.compile(r"^(\d+(\.\d*)?|\.\d+)$")
 
 
 def hydro_path() -> Path:
@@ -230,7 +230,10 @@ def hydro_path() -> Path:
 def num(form, key: str) -> str:
     """A numeric form field as typed (comma decimal tolerated), or ''."""
     v = (form.get(key) or "").strip().replace(",", ".")
-    return v if NUM_RE.match(v) else ""
+    if not NUM_RE.match(v):
+        return ""
+    # '.98' -> '0.98', '1.' -> '1'
+    return ("0" + v if v.startswith(".") else v).rstrip(".")
 
 
 def one_line(s: str) -> str:
