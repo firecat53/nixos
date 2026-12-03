@@ -13,15 +13,18 @@ let
     if lib.versionOlder pkgs.qbittorrent-nox.version "5.3.0" then
       pkgs.qbittorrent-nox
     else
-      pkgs.qbittorrent-nox.overrideAttrs (_: rec {
-        version = "5.2.2";
-        src = pkgs.fetchFromGitHub {
-          owner = "qbittorrent";
-          repo = "qBittorrent";
-          tag = "release-${version}";
-          hash = "sha256-5lGv1ajuDE/DTqUbnVeRRBcXntrzn6bs72mZbQMf7Fc=";
-        };
-      });
+      # 5.2.2 doesn't build against libtorrent 2.1
+      (pkgs.qbittorrent-nox.override { libtorrent-rasterbar = pkgs.libtorrent-rasterbar-2_0_x; })
+      .overrideAttrs
+        (_: rec {
+          version = "5.2.2";
+          src = pkgs.fetchFromGitHub {
+            owner = "qbittorrent";
+            repo = "qBittorrent";
+            tag = "release-${version}";
+            hash = "sha256-5lGv1ajuDE/DTqUbnVeRRBcXntrzn6bs72mZbQMf7Fc=";
+          };
+        });
 
   # Seed config for a fresh /config volume; qbittorrent owns the file after that.
   # Pinning the session to wireguard0 is what keeps traffic off a leaked default
