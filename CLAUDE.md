@@ -57,7 +57,7 @@ This is a NixOS flake configuration managing 5 hosts (laptop, office, homeserver
 forgejo, not from a local checkout. See the README's "Update flow" section.
 
 **Package sources:**
-- `pkgs` - nixos-26.05 stable
+- `pkgs` - nixos-26.11 stable
 - `pkgs.unstable` - Latest unstable packages
 
 ### Related Repositories

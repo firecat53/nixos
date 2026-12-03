@@ -11,12 +11,10 @@
     sops-nix.url = "github:Mic92/sops-nix";
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";
 
-    # Back to release-26.11 once that branch exists
-    home-manager.url = "github:nix-community/home-manager";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
-    # Back to release-26.11 once that branch exists
-    catppuccin.url = "github:catppuccin/nix";
+    catppuccin.url = "github:catppuccin/nix/release-26.11";
 
     # Upstream targets nixos-unstable (needs go_1_26)
     chroncal.url = "github:DouglasdeMoura/chroncal";
