@@ -6,9 +6,10 @@
 # ESP on nvme1.
 #
 # systemd-boot has no native ESP mirroring (unlike GRUB's mirroredBoots), so we
-# rsync the ESP on every activation. `bootctl install` writes the removable-media
-# fallback EFI/BOOT/BOOTX64.EFI in addition to EFI/systemd/, and rsync copies it,
-# so the synced partition is directly bootable from the firmware boot menu.
+# rsync the ESP after every bootloader install. `bootctl install` writes the
+# removable-media fallback EFI/BOOT/BOOTX64.EFI in addition to EFI/systemd/, and
+# rsync copies it, so the synced partition is directly bootable from the
+# firmware boot menu.
 #
 { pkgs, ... }:
 let
@@ -53,10 +54,7 @@ let
   '';
 in
 {
-  # Runs on every nixos-rebuild switch/boot (and at boot) so the backup ESP
-  # always matches the running generation.
-  system.activationScripts.espSync = {
-    text = "${syncScript}";
-    deps = [ ];
-  };
+  # Runs after every bootloader install (nixos-rebuild switch/boot), when /boot
+  # is mounted and has just been updated.
+  boot.loader.systemd-boot.extraInstallCommands = "${syncScript}";
 }
