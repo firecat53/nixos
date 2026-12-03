@@ -98,6 +98,7 @@ in
   sops.secrets = lib.genAttrs (map (client: "kopia/${client}") clients) (_: { });
 
   environment.systemPackages = builtins.attrValues wrappers;
+  programs.fuse.enable = true; # `kopia-* mount`
 
   systemd.services.kopia-snapshot-exporter = {
     description = "Export newest Kopia snapshot time per client as a Prometheus textfile metric";
