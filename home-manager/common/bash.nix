@@ -27,13 +27,13 @@
       ".." = "cd ..";
       ave = "ansible-vault edit --vault-password-file=${config.home.homeDirectory}/docs/family/scott/src/ansible/ansible_vault_password.sh";
       avv = "ansible-vault view --vault-password-file=${config.home.homeDirectory}/docs/family/scott/src/ansible/ansible_vault_password.sh";
-      bu = "et backup -c 'tmux new-session -A -s term'";
-      buw = "et firecat53@10.200.200.4 -c 'tmux new-session -A -s term'";
+      bu = "et --command 'tmux new-session -A -s term' backup";
+      buw = "et --command 'tmux new-session -A -s term' firecat53@10.200.200.4";
       pclean = "podman ps -a | grep -v 'CONTAINER\|_config\|_data\|_run' | cut -c-12 | xargs podman rm 2>/dev/null";
       piclean = "podman images | grep '<none>' | grep -P '[1234567890abcdef]{12}' -o | xargs -L1 podman rmi 2>/dev/null";
       hmd = "nix store diff-closures $(home-manager generations | head -n2 | awk '{printf \"%s \", $NF}')";
       hmu = "nix flake update $HOME/nixos/nixos/home-manager/ && home-manager switch --flake ${config.home.homeDirectory}/nixos/nixos/home-manager";
-      hs = "et homeserver -c 'tmux new-session -A -s term'";
+      hs = "et --command 'tmux new-session -A -s term' homeserver";
       la = "ls -a --color=auto";
       ll = "ls -l --color=auto";
       lla = "ls -la --color=auto";
@@ -49,7 +49,7 @@
       ua = "udiskie-umount -a";
       um = "udiskie-mount";
       uu = "udiskie-umount";
-      vps = "et vps_wg -c 'tmux new-session -A -s term'";
+      vps = "et --command 'tmux new-session -A -s term' vps_wg";
       wanip = "curl ipinfo.io/ip";
     };
     initExtra = ''
