@@ -3,11 +3,11 @@
     "bfd-apparatus": {
       "flake": false,
       "locked": {
-        "lastModified": 1796070913,
-        "narHash": "sha256-25dVp+ulOhJep+PASTmOFYLIKYQWiog6YTybkl6Hujc=",
+        "lastModified": 1796329657,
+        "narHash": "sha256-1Kn0BmqHN+ZN+EquEivxGMItcAkFY78D1kuTHgEWYQE=",
         "ref": "refs/heads/main",
-        "rev": "f26179818e92dcec36943cc10a94f11405ffab09",
-        "revCount": 73,
+        "rev": "2f829eb94dbf2e04394806becc56dc08a754ae73",
+        "revCount": 75,
         "type": "git",
         "url": "https://git.firecat53.me/firecat53/BFD-apparatus.git"
       },
@@ -63,11 +63,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794350414,
-        "narHash": "sha256-357/SoVClyIdgUYjzR6YfHCkyL4coHXogQARcq0Gt+8=",
+        "lastModified": 1796315194,
+        "narHash": "sha256-tgf1YJCSU85j0C1wffhXGj9tdahHphUo/IOM9uJ0JBs=",
         "owner": "DouglasdeMoura",
         "repo": "chroncal",
-        "rev": "5a999ca2b25ac9b8a1df04a123d253a99a14d49b",
+        "rev": "dd1f6063e28c79a8fec1bcc5d8e69a3184d67f93",
         "type": "github"
       },
       "original": {
@@ -442,11 +442,11 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1796208495,
-        "narHash": "sha256-KeofS8xUvYMTxGo4ueBKQJrxXKbece2h7bXmiAOL+Dw=",
-        "rev": "ddb397fda8b255035d717e1d2b9170f57a8edfc7",
+        "lastModified": 1796288735,
+        "narHash": "sha256-kTFKIqEYYC5XSV9vsMic8DpG/0cu+c0KPrglSt/AA0E=",
+        "rev": "dd3cfcafd3168dacca0c76edcb40f60247041ade",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.838.ddb397fda8b2/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.937.dd3cfcafd316/nixexprs.tar.zst"
       },
       "original": {
         "type": "tarball",
@@ -481,11 +481,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795471345,
-        "narHash": "sha256-2p8/wnENYHU2Z79Ir/rpq+V1sMI9mSD6xGAlvlbVBUY=",
+        "lastModified": 1796303628,
+        "narHash": "sha256-iTiR9jR4eQz71CPCpaVSbSRzKqRfwcEDDriQ+GNHLio=",
         "owner": "Mic92",
         "repo": "sops-nix",
-        "rev": "d5abe5e53200ad48254e8e6bd95e6cef94e66577",
+        "rev": "d797e27c9d03344ffafabb8552549441517b04df",
         "type": "github"
       },
       "original": {
