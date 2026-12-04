@@ -102,6 +102,8 @@
   sops.secrets.restic_local_repo = { };
   sops.secrets.restic_local_password = { };
 
+  programs.fuse.enable = true; # `restic-* mount`
+
   services.restic = {
     backups.homeserver = {
       user = "root";
