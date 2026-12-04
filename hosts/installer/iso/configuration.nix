@@ -33,9 +33,8 @@
 
   # -- Boot from a loopback-mounted ISO on a multiboot USB key ---------------
 
-  # findiso.nix re-implements findiso= for the systemd initrd.  Keep the
-  # systemd initrd (the scripted one is removed in 26.11) - see that file.
-  boot.initrd.systemd.enable = true;
+  # findiso.nix re-implements findiso= for the systemd initrd (the only initrd
+  # since 26.11) - see that file.
 
   # -- ZFS -------------------------------------------------------------------
 
