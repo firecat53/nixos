@@ -2,6 +2,7 @@
 # postgresql.nix (or mysql.nix if needed)
 {
   config,
+  pkgs,
   ...
 }:
 {
@@ -102,7 +103,8 @@
   sops.secrets.restic_local_repo = { };
   sops.secrets.restic_local_password = { };
 
-  programs.fuse.enable = true; # `restic-* mount`
+  # `restic-* mount` (run as root) needs fuse2's fusermount; programs.fuse is fuse3-only
+  environment.systemPackages = [ pkgs.fuse ];
 
   services.restic = {
     backups.homeserver = {
