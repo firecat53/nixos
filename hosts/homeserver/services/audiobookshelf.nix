@@ -22,12 +22,15 @@
     "/mnt/downloads"
   ];
   # Publicly exposed with no forward-auth (the mobile apps need the API
-  # directly), so the unit gets the full sandbox. It only *reads* the libraries:
-  # storeCoverWithItem/storeMetadataWithItem are off and there are no podcast
-  # libraries, so covers, metadata and backups all live in the StateDirectory.
-  # Turning either setting on — or uploading/deleting items from the web UI —
-  # needs ReadWritePaths for the library folders.
+  # directly), so the unit gets the full sandbox. It only *reads* the book
+  # libraries: storeCoverWithItem/storeMetadataWithItem are off, so covers,
+  # metadata and backups all live in the StateDirectory. The podcast library is
+  # the one writable folder, since ABS downloads episodes into it. Turning
+  # either setting on — or uploading/deleting books from the web UI — needs
+  # ReadWritePaths for those library folders too.
   systemd.services.audiobookshelf.serviceConfig = {
+    # Must exist when the unit starts, or the bind mount fails the unit.
+    ReadWritePaths = [ "/mnt/downloads/podcasts" ];
     AmbientCapabilities = "";
     CapabilityBoundingSet = "";
     LockPersonality = true;
