@@ -5,26 +5,7 @@
   gid,
 }:
 let
-  inherit (pkgs) lib;
-
-  # 5.3.0 is banned by a tracker. Hold at 5.2.2 once nixpkgs moves past it;
-  # until then this is just the nixpkgs package (no rebuild).
-  qbittorrent-nox =
-    if lib.versionOlder pkgs.qbittorrent-nox.version "5.3.0" then
-      pkgs.qbittorrent-nox
-    else
-      # 5.2.2 doesn't build against libtorrent 2.1
-      (pkgs.qbittorrent-nox.override { libtorrent-rasterbar = pkgs.libtorrent-rasterbar-2_0_x; })
-      .overrideAttrs
-        (_: rec {
-          version = "5.2.2";
-          src = pkgs.fetchFromGitHub {
-            owner = "qbittorrent";
-            repo = "qBittorrent";
-            tag = "release-${version}";
-            hash = "sha256-5lGv1ajuDE/DTqUbnVeRRBcXntrzn6bs72mZbQMf7Fc=";
-          };
-        });
+  inherit (pkgs) lib qbittorrent-nox;
 
   # Seed config for a fresh /config volume; qbittorrent owns the file after that.
   # Pinning the session to wireguard0 is what keeps traffic off a leaked default
