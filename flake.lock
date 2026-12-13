@@ -335,11 +335,11 @@
     "my-secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1795059005,
-        "narHash": "sha256-+WNQUuZyaacIuIb2kQG50Ll8OvX1xhRGcalNhaccQW8=",
+        "lastModified": 1797124521,
+        "narHash": "sha256-hOLugq8IrZ19C4KaUYBkOtdlmYWpXZ0XA2AKQoOgo3w=",
         "ref": "refs/heads/main",
-        "rev": "e6d9221156397c2904ba46586dc57c8b6ed49cab",
-        "revCount": 57,
+        "rev": "d52c4736294b3cf93f2486be713ce5dbc035d508",
+        "revCount": 58,
         "type": "git",
         "url": "ssh://forgejo/firecat53/nixos-secrets"
       },
@@ -442,11 +442,11 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1797017673,
-        "narHash": "sha256-Cx6EL0p+aPGVgahpO5NB3z3iPT21IitThob5I1HX4dc=",
-        "rev": "66c57d8321982360dbdfea29dc7815778ae28b97",
+        "lastModified": 1797089183,
+        "narHash": "sha256-xnDxh/L4PLj+cYEfC4Otfi7O0VabGMHUmFxlcRqAgJc=",
+        "rev": "ff8c1669a92f2e940794464130164ea73ed8c9a6",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.2099.66c57d832198/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.2320.ff8c1669a92f/nixexprs.tar.zst"
       },
       "original": {
         "type": "tarball",
