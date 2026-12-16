@@ -276,6 +276,21 @@ in
           ];
         })
         (ep {
+          name = "mealie";
+          group = "apps";
+          url = "https://recipes.lan.firecat53.net/api/app/about";
+          conditions = ok200; # version info, no login needed
+        })
+        (ep {
+          name = "aurral";
+          group = "apps";
+          url = "https://music.lan.firecat53.net/";
+          conditions = [
+            "[STATUS] == any(200, 302)"
+            certOk
+          ];
+        })
+        (ep {
           name = "stirling-pdf";
           group = "apps";
           url = "https://pdf.lan.firecat53.net/";

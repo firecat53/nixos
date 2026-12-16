@@ -335,11 +335,11 @@
     "my-secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1797124521,
-        "narHash": "sha256-hOLugq8IrZ19C4KaUYBkOtdlmYWpXZ0XA2AKQoOgo3w=",
+        "lastModified": 1797394979,
+        "narHash": "sha256-WbdzqwRwaj8dHkWjwpWRMRZtVuVnIbCwil6uTaZ2tj0=",
         "ref": "refs/heads/main",
-        "rev": "d52c4736294b3cf93f2486be713ce5dbc035d508",
-        "revCount": 58,
+        "rev": "f237d18952f26c62e9839cf8831d52be44e3d9a9",
+        "revCount": 59,
         "type": "git",
         "url": "ssh://forgejo/firecat53/nixos-secrets"
       },

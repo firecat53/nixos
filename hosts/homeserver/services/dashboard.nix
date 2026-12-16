@@ -31,6 +31,11 @@ let
           icon = "audiobookshelf.svg";
         }
         {
+          label = "Aurral";
+          url = me "music";
+          icon = "aurral.svg";
+        }
+        {
           label = "Bazarr";
           url = me "bazarr";
           icon = "bazarr.png";
@@ -99,6 +104,11 @@ let
           label = "LubeLogger";
           url = me "cars";
           icon = "lubelogger.png";
+        }
+        {
+          label = "Mealie";
+          url = me "recipes";
+          icon = "mealie.svg";
         }
         {
           label = "Microbin";

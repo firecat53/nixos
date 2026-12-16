@@ -235,6 +235,54 @@ in
             userinfo_signed_response_alg = "none";
             token_endpoint_auth_method = "client_secret_basic";
           }
+          # Mealie
+          {
+            client_id = "mealie";
+            client_name = "Mealie";
+            client_secret = "$pbkdf2-sha512$310000$sIH0gZU0T1BzVhUOqcCrGQ$OvIwNQ81SCBMo6hL6/iw63efswaJLeb0rHLGzHD9n9SdWl1Ong/lvcexjt1auGpAsA/Kw.iLLxpk5BQtWVjdyA"; # digest only
+            public = false;
+            authorization_policy = "two_factor";
+            consent_mode = "implicit";
+            require_pkce = true;
+            pkce_challenge_method = "S256";
+            redirect_uris = [
+              "https://recipes.firecat53.me/login"
+            ];
+            scopes = [
+              "openid"
+              "profile"
+              "email"
+            ];
+            response_types = [ "code" ];
+            grant_types = [ "authorization_code" ];
+            access_token_signed_response_alg = "none";
+            userinfo_signed_response_alg = "none";
+            token_endpoint_auth_method = "client_secret_basic";
+          }
+          # Aurral
+          {
+            client_id = "aurral";
+            client_name = "Aurral";
+            client_secret = "$pbkdf2-sha512$310000$95/AXmfcf.//7BtyA.pWSQ$BuxXrWv9dump46ECe4shwpzsi55sL7Y9klcyycQBVyaCSrAaxbsyCMfJmOnsB9IFPcMxT81yLu6VJAIQpuradw"; # digest only
+            public = false;
+            authorization_policy = "two_factor";
+            consent_mode = "implicit";
+            require_pkce = false;
+            pkce_challenge_method = "";
+            redirect_uris = [
+              "https://music.firecat53.me/sso/callback"
+            ];
+            scopes = [
+              "openid"
+              "profile"
+              "email"
+            ];
+            response_types = [ "code" ];
+            grant_types = [ "authorization_code" ];
+            access_token_signed_response_alg = "none";
+            userinfo_signed_response_alg = "none";
+            token_endpoint_auth_method = "client_secret_basic";
+          }
           # Grafana
           {
             client_id = "grafana";

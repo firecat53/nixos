@@ -134,6 +134,23 @@
       passHost = true;
       meRouter = true;
     };
+    recipes = {
+      # mealie; passHost so the OAuth Origin/redirect matches
+      lan = "recipes.lan.firecat53.net";
+      port = 9000;
+      auth = false;
+      passHost = true;
+      meRouter = true;
+    };
+    music = {
+      # aurral; native OIDC login, auth = false so Subsonic clients reach /rest.
+      # passHost so the OAuth Origin/redirect matches
+      lan = "music.lan.firecat53.net";
+      port = 3001;
+      auth = false;
+      passHost = true;
+      meRouter = true;
+    };
     rss = {
       # miniflux; passHost so the OAuth Origin/redirect matches
       lan = "rss.lan.firecat53.net";

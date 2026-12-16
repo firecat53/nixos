@@ -1,6 +1,7 @@
 {
   imports = [
     ./akkoma.nix
+    ./aurral.nix
     ./audiobookshelf.nix
     ./backups.nix
     ./bazarr.nix
@@ -17,6 +18,7 @@
     ./jellyfin.nix
     ./lan-proxy.nix
     ./lubelogger.nix
+    ./mealie.nix
     ./matrix-continuwuity.nix
     ./miniflux.nix
     ./misc.nix
