@@ -1,6 +1,7 @@
 # Aurral - music discovery, downloads and Subsonic streaming
 {
   config,
+  pkgs,
   ...
 }:
 {
@@ -8,6 +9,9 @@
 
   services.aurral = {
     enable = true;
+    # Stable's 3.2.0 isn't cached and its clock-sensitive tests fail locally;
+    # unstable's identical version is cached.
+    package = pkgs.unstable.aurral;
     # Runs as firecat53:users so downloads land group-shared like the rest of
     # /mnt/downloads.
     user = "firecat53";
