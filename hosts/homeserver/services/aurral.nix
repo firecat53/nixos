@@ -25,6 +25,7 @@
       OIDC_ENABLED = "true";
       OIDC_ISSUER = "https://auth.firecat53.me";
       OIDC_CLIENT_ID = "aurral";
+      OIDC_ADMIN_USERS = "firecat53"; # role is reset from this at every SSO login
       OIDC_REDIRECT_URI = "https://music.firecat53.me/sso/callback";
     };
     environmentFile = config.sops.secrets.aurral-env.path;
