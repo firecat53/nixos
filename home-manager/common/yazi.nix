@@ -21,14 +21,14 @@
       opener = {
         extract = [
           {
-            run = "ya pub extract --list \"$@\"";
+            run = "ya pub extract --list %s";
             desc = "Extract here";
             for = "unix";
           }
         ];
         pager = [
           {
-            run = "\${PAGER:-less} \"$@\"";
+            run = "\${PAGER:-less} %s";
             block = true;
             desc = "Pager";
             for = "unix";
@@ -69,7 +69,7 @@
           desc = "Close tab or quit on last tab";
         }
         {
-          run = "shell 'ripdrag -bx \"$@\" 2>/dev/null &' --confirm";
+          run = "shell 'ripdrag -bx %s 2>/dev/null &' --confirm";
           on = "<C-d>";
           desc = "Activate ripdrag for current selection";
         }
@@ -94,7 +94,7 @@
           desc = "Maximize or restore the preview pane";
         }
         {
-          run = "shell 'wl-copy < \"$@\"'";
+          run = "shell 'wl-copy < %s1'";
           on = "C";
           desc = "Copy file contents to clipboard";
         }
