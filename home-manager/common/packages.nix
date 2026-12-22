@@ -43,6 +43,7 @@ in
     hcloud
     home-manager
     jellyfin-tui
+    inputs.mddog.packages.${pkgs.stdenv.hostPlatform.system}.default
     mediainfo
     rendercv
     pkgs.unstable.spotatui

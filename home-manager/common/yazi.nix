@@ -26,6 +26,14 @@
             for = "unix";
           }
         ];
+        mddog = [
+          {
+            run = "mdd %s1";
+            block = true;
+            desc = "mddog";
+            for = "unix";
+          }
+        ];
         pager = [
           {
             run = "\${PAGER:-less} %s";
@@ -41,6 +49,14 @@
           mime = "message/*";
           use = [
             "pager"
+            "edit"
+            "reveal"
+          ];
+        }
+        {
+          url = "*.md";
+          use = [
+            "mddog"
             "edit"
             "reveal"
           ];

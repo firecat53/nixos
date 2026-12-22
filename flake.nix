@@ -20,6 +20,9 @@
     chroncal.url = "github:DouglasdeMoura/chroncal";
     chroncal.inputs.nixpkgs.follows = "nixpkgs-unstable";
 
+    mddog.url = "github:qu8n/mddog";
+    mddog.inputs.nixpkgs.follows = "nixpkgs";
+
     # Personal project flakes and secrets
 
     # Dashboard web assets; not a flake (its nix/ dir is the Pi kiosk image)
