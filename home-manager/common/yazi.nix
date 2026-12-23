@@ -9,6 +9,7 @@
     enableBashIntegration = true;
     plugins = {
       inherit (pkgs.yaziPlugins) git smart-enter toggle-pane;
+      mddog = ./mddog.yazi;
     };
     settings = {
       mgr = {
@@ -17,6 +18,11 @@
           3
           4
         ];
+      };
+      # Yazi's 600x900 default would shrink the mddog page preview
+      preview = {
+        max_width = 4000;
+        max_height = 4000;
       };
       opener = {
         extract = [
@@ -60,6 +66,16 @@
             "edit"
             "reveal"
           ];
+        }
+      ];
+      plugin.prepend_previewers = [
+        {
+          url = "*.md";
+          run = "mddog";
+        }
+        {
+          url = "*.markdown";
+          run = "mddog";
         }
       ];
       plugin.prepend_fetchers = [
