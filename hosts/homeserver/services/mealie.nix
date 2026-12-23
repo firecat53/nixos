@@ -16,6 +16,8 @@
       OIDC_CONFIGURATION_URL = "https://auth.firecat53.me/.well-known/openid-configuration";
       OIDC_CLIENT_ID = "mealie";
       OIDC_PROVIDER_NAME = "Authelia";
+      OIDC_AUTO_REDIRECT = "true";
+      TOKEN_TIME = "720"; # hours (default 48); keeps the phone PWA logged in for 30 days
     };
     credentialsFile = config.sops.secrets.mealie-env.path;
   };
