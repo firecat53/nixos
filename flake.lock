@@ -63,11 +63,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797955631,
-        "narHash": "sha256-X8t+GKNIlYtt8aZSYSZXzOiuqx22EnjQAwKnTw5ZNAs=",
+        "lastModified": 1797980693,
+        "narHash": "sha256-49MlL6Mja2skyaBW1mstsE++3ciOtOdi2b2p1BrcRBQ=",
         "owner": "DouglasdeMoura",
         "repo": "chroncal",
-        "rev": "7c34f3f6098a31f60e76064525fb7b44904836de",
+        "rev": "7b9595107721b4b8d265f9600bc6ce0274b2e93f",
         "type": "github"
       },
       "original": {
