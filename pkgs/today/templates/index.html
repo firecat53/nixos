@@ -19,7 +19,7 @@
     <form method="post" action="{{ url_for('post_diary') }}" class="card">
       <label for="entry" class="sr-only">Diary entry</label>
       <textarea id="entry" name="entry" rows="4"
-                autofocus inputmode="text" enterkeyhint="send"
+                autofocus inputmode="text" enterkeyhint="send" autocapitalize="sentences"
                 placeholder="What happened today?"></textarea>
       <button type="submit">Add entry</button>
     </form>
@@ -28,7 +28,7 @@
       <h2><a href="{{ gollum_base }}/workouts/workoutlog">Workout</a></h2>
       <form method="post" action="{{ url_for('post_workout') }}" class="workout">
         <input name="time" placeholder="Time" inputmode="numeric" required>
-        <input name="exercises" placeholder="Exercises" required>
+        <input name="exercises" placeholder="Exercises" autocapitalize="sentences" required>
         <select name="intensity" required>
           <option value="Low">Low</option>
           <option value="Low,Moderate">Low,Moderate</option>
@@ -62,7 +62,7 @@
             <input name="after_ph" placeholder="pH after" inputmode="decimal" autocomplete="off">
           </div>
         </details>
-        <input name="notes" placeholder="Notes">
+        <input name="notes" placeholder="Notes" autocapitalize="sentences">
         <button type="submit">Log</button>
       </form>
       {% if hydro.recent %}<pre class="diary hydro-recent">{{ hydro.recent }}</pre>{% endif %}
@@ -70,7 +70,7 @@
         <summary>New reservoir fill</summary>
         <form method="post" action="{{ url_for('post_hydro_fill') }}" class="hydro">
           <input name="volume" placeholder="Volume L" inputmode="decimal" autocomplete="off">
-          <textarea name="recipe" rows="3" placeholder="Recipe">{{ hydro.recipe }}</textarea>
+          <textarea name="recipe" rows="3" placeholder="Recipe" autocapitalize="sentences">{{ hydro.recipe }}</textarea>
           <button type="submit">Start fill</button>
         </form>
       </details>
@@ -79,9 +79,9 @@
     <section class="card">
       <h2><a href="{{ gollum_base }}/books">Add book</a></h2>
       <form method="post" action="{{ url_for('post_book_new') }}" class="newbook">
-        <input name="author" placeholder="Author" required>
-        <input name="title" placeholder="Title" required>
-        <input name="series" placeholder="Series">
+        <input name="author" placeholder="Author" autocapitalize="words" required>
+        <input name="title" placeholder="Title" autocapitalize="words" required>
+        <input name="series" placeholder="Series" autocapitalize="words">
         <select name="section" required>
           <option value="Audiobooks">Audiobook</option>
           <option value="Books">Book</option>
@@ -89,7 +89,7 @@
         <button type="submit">Add</button>
       </form>
       <form method="post" action="{{ url_for('post_book_want') }}" class="wantbook">
-        <input name="item" placeholder="Want to read…" required>
+        <input name="item" placeholder="Want to read…" autocapitalize="words" required>
         <button type="submit">Add</button>
       </form>
     </section>

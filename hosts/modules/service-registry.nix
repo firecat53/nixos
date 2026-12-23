@@ -34,6 +34,9 @@
 #             priority 100, no basicAuth) so VPS-proxied/Gatus requests skip
 #             the basicAuth prompt                [homeserver]
 #   rules     per-service Authelia access_control rules  [homeserver/vps]
+#   publicPaths exact paths that get a -public companion router on the lan
+#             host without basicAuth (PWA icons: Firefox fetches them without
+#             credentials)                        [homeserver]
 {
   # Wireguard IPs.
   hsIP = "10.200.200.6"; # homeserver
@@ -224,6 +227,27 @@
       passHost = true;
       meRouter = true;
       basicAuth = true;
+      # Firefox's PWA installer fetches icons without the session/credentials,
+      # so the home-screen icon comes out blank unless these are public.
+      publicPaths = [
+        "/manifest.webmanifest"
+        "/static/icon.svg"
+        "/static/icon-192.png"
+        "/static/icon-512.png"
+        "/static/icon-maskable-512.png"
+      ];
+      rules = [
+        {
+          policy = "bypass";
+          resources = [
+            "^/manifest\\.webmanifest$"
+            "^/static/icon\\.svg$"
+            "^/static/icon-192\\.png$"
+            "^/static/icon-512\\.png$"
+            "^/static/icon-maskable-512\\.png$"
+          ];
+        }
+      ];
     };
     uph = {
       # Gatus monitoring (homeserver instance)

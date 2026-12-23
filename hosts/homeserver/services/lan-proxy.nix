@@ -3,9 +3,9 @@
 # ../../modules/service-registry.nix for the entry format and flag docs).
 #
 # Every entry gets a router on its `lan` host + a loadBalancer service; the
-# explicit per-entry flags (basicAuth, meRouter, vpsBypass) each add exactly
-# one more thing. Nothing here is conditional on anything else — to see the
-# final rendered config:
+# explicit per-entry flags (basicAuth, meRouter, vpsBypass, publicPaths) each
+# add exactly one more thing. Nothing here is conditional on anything else —
+# to see the final rendered config:
 #
 #   nix eval --json .#nixosConfigurations.homeserver.config.services.traefik.dynamicConfigOptions | jq
 #
@@ -59,6 +59,17 @@ let
       # TCP source. LAN/wireguard clients hit the plain router above.
       "${name}-noauth" = {
         rule = "Host(`${s.lan}`) && ClientIP(`${vpsIP}`)";
+        service = name;
+        priority = 100; # beat the plain Host() router
+        middlewares = [ "headers" ];
+        entrypoints = [ "websecure" ];
+        tls.certResolver = "le";
+      };
+    }
+    // lib.optionalAttrs (s ? publicPaths) {
+      # Specific paths served without basicAuth (e.g. PWA icons).
+      "${name}-public" = {
+        rule = "Host(`${s.lan}`) && (${lib.concatMapStringsSep " || " (p: "Path(`${p}`)") s.publicPaths})";
         service = name;
         priority = 100; # beat the plain Host() router
         middlewares = [ "headers" ];
