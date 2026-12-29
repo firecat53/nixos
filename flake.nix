@@ -20,6 +20,9 @@
     chroncal.url = "github:DouglasdeMoura/chroncal";
     chroncal.inputs.nixpkgs.follows = "nixpkgs-unstable";
 
+    # No nixpkgs follows: a slow build that would rerun on nixpkgs bumps
+    matui.url = "github:pkulak/matui";
+
     mddog.url = "github:qu8n/mddog";
     mddog.inputs.nixpkgs.follows = "nixpkgs";
 

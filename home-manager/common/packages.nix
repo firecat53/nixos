@@ -43,6 +43,10 @@ in
     hcloud
     home-manager
     jellyfin-tui
+    # Tests recompile most of the dependencies, doubling the build time
+    (inputs.matui.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs {
+      doCheck = false;
+    })
     mediainfo
     rendercv
     pkgs.unstable.spotatui
