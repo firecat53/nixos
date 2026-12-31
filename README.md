@@ -102,34 +102,37 @@ auto-upgrade unless it is also committed and pushed.
 
 ### Binary cache
 
-`homeserver` serves its own `/nix/store` to the other hosts, so a nightly
-upgrade mostly comes off the LAN instead of `cache.nixos.org`.
+`homeserver` shares its `/nix/store` with the other hosts. It has already built
+every host's system overnight (see above), so upgrades mostly download from it
+instead of `cache.nixos.org`.
 
-It is served over **ssh**, not http (`nix.sshServe` in
-`hosts/homeserver/services/nix-cache.nix`). `nix.sshServe` creates an
-unprivileged `nix-ssh` account whose only capability is
-`ForceCommand nix-store --serve`, read-only, with forwarding and TTY off.
-Authorization is the per-host key already in `ssh-keys.nix` — the clients are
-derived from `nixosConfigurations` ∩ `hostKeys`, so a new host is authorized
-once it exists in `flake.nix` and its host key is recorded, with no list to
-maintain (install media has no host key).
+How it works:
 
-Three things are easy to get wrong:
+* **Transport**: clients connect over ssh as the restricted, read-only `nix-ssh`
+  user, logging in with their own host key.
+* **Signing**: Nix refuses unsigned packages, so `homeserver` signs everything
+  it builds with the sops secret `nix-cache-key`. Clients trust the matching
+  public key.
+* **Fallback**: clients try `homeserver` first. If it is unreachable or lacks a
+  package, they use `cache.nixos.org`.
+* **Retention**: the cache is just the store, so anything garbage-collected on
+  `homeserver` is gone from the cache too. Expect recent builds, not history.
 
-* **Clients reject unsigned paths, whatever the transport.** Locally-built
-  paths carry no signature, so `homeserver` signs at build time via
-  `nix.settings.secret-key-files` (sops `nix-cache-key`); clients trust the
-  public half through `extra-trusted-public-keys`. `secret-key-files` only signs
-  paths built *after* it is enabled — sign what is already there once:
+**Adding a host**: nothing cache-specific to do. Once the host is in `flake.nix`
+and its host key is in `hostKeys` (`ssh-keys.nix`), it gets access when
+`homeserver` next rebuilds.
 
-  ```bash
-  sudo nix store sign --key-file /run/secrets/nix-cache-key --all
-  ```
+**Reinstalling `homeserver` or changing the signing key**: only new builds get
+signed automatically. Sign what is already in the store once:
 
-`priority=10` puts it ahead of `cache.nixos.org` (40), so anything `homeserver`
-has is preferred. **the garbage-collection policy is the retention policy**. If
-a path is deleted from the store it leaves the cache, so the cache holds the
-most recent builds but not much history.
+```bash
+sudo nix store sign --key-file /run/secrets/nix-cache-key --all
+```
+
+If the key changed, also update `extra-trusted-public-keys` in `common/nix.nix`.
+
+Config: `hosts/homeserver/services/nix-cache.nix` (server) and
+`hosts/modules/common/nix.nix` (clients).
 
 ## Local packages
 
