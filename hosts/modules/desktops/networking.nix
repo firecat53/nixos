@@ -5,7 +5,6 @@
 {
   # Networking
   networking.networkmanager.enable = true;
-  networking.firewall.checkReversePath = "loose"; # Allow tunneling all wireguard traffic
   networking.firewall.allowedUDPPorts = [ 51820 ];
 
   # Wireguard

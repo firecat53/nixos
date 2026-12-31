@@ -45,7 +45,6 @@ in
     supportedFilesystems = [ "zfs" ];
     zfs = {
       requestEncryptionCredentials = true;
-      forceImportRoot = false;
       devNodes = "/dev/disk/by-id/";
     };
   };

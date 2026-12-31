@@ -87,13 +87,9 @@ in
           };
         }
       ];
-      config = {
-        # Pre-26.11 module's data dir: keeps the DB, hub and both API registrations
-        config_paths.data_dir = "/var/lib/crowdsec/state";
-        api.server = {
-          listen_uri = "127.0.0.1:8095"; # 8080 is taken on both hosts
-          online_client.credentials_path = "/var/lib/crowdsec/state/online_api_credentials.yaml";
-        };
+      config.api.server = {
+        listen_uri = "127.0.0.1:8095"; # 8080 is taken on both hosts
+        online_client.credentials_path = "/var/lib/crowdsec/data/online_api_credentials.yaml";
       };
     };
   };

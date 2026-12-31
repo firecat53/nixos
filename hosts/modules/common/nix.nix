@@ -119,5 +119,6 @@ in
     options = "--delete-older-than 7d";
   };
   nix.optimise.automatic = true;
+  nix.buildLogRetention = "30d";
   environment.systemPackages = [ pkgs.nixfmt-tree ];
 }

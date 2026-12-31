@@ -8,7 +8,6 @@ let
 in
 {
   # Wireguard systemd-networkd
-  networking.firewall.checkReversePath = "loose"; # Allow tunneling all wireguard traffic
   networking.firewall.allowedUDPPorts = [ 51820 ];
 
   sops.secrets.wg-private-key = {

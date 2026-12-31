@@ -39,5 +39,8 @@
   boot.zfs.extraPools = [ "backuppool" ];
   boot.tmp.useTmpfs = true;
 
-  system.stateVersion = "25.11";
+  # Unattended: fall back to an older generation if a new one fails to boot
+  boot.loader.systemd-boot.bootCounting.enable = true;
+
+  system.stateVersion = "26.11";
 }

@@ -17,15 +17,15 @@
   # the host's public key (in ssh-keys.nix `hostKeys`) as a *read-only*
   # deploy key on the forgejo nixos-secrets repo — one per host, so a host can
   # be revoked on its own.
-  programs.ssh.extraConfig = ''
-    Host forgejo
-      HostName git.firecat53.me
-      Port 2222
-      User forgejo
-      IdentityFile /etc/ssh/ssh_host_ed25519_key
-      IdentitiesOnly yes
-      PreferredAuthentications publickey
-  '';
+  programs.ssh.hosts.forgejo = {
+    order = 100;
+    HostName = "git.firecat53.me";
+    Port = 2222;
+    User = "forgejo";
+    IdentityFile = "/etc/ssh/ssh_host_ed25519_key";
+    IdentitiesOnly = true;
+    PreferredAuthentications = "publickey";
+  };
 
   networking.firewall.allowedTCPPorts = [ 22 ];
 }
