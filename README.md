@@ -490,6 +490,29 @@ nix flake update my-secrets && git commit -am 'Rekey <host>' && git push
 7. Update syncthing device ID's if necessary. Re-add servers on phones and
    wife's laptop if needed.
         
+### Host keys vs device keys
+
+A **host key** (`/etc/ssh/ssh_host_*`, root-owned, on every host) identifies
+the machine. A **device key** (`~/.ssh/id_*`, desktops only) identifies me on
+that desktop.
+
+Host keys:
+- Prove the machine's identity when you ssh in. The public halves are
+  `hostKeys` in `ssh-keys.nix`, applied as `programs.ssh.knownHosts`.
+- The Ed25519 host key has three more jobs:
+  1. It is the sops age identity, which decrypts the host's secrets
+     (`common/sops.nix`).
+  2. It is the read-only forgejo deploy key for fetching `my-secrets`
+     (`common/sshd.nix`).
+  3. It is the client key for logging in to the homeserver binary cache
+     (`common/nix.nix`, authorized in `nix-cache.nix` from `hostKeys`).
+
+Device keys (`devices` in `ssh-keys.nix`):
+- Log in to my other hosts.
+- git push/pull to forgejo and GitHub.
+- Sign commits.
+- Passwordless sudo on remote hosts, through the forwarded agent and pam_rssh.
+
 ### SSH key generation (new or rebuilt host)
 
 The **device** key (`devices.*` in `hosts/modules/common/ssh-keys.nix`) — not
