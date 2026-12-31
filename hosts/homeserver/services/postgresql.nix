@@ -7,7 +7,7 @@
 {
   services.postgresql = {
     enable = true;
-    package = pkgs.postgresql_17;
+    package = pkgs.postgresql_18;
   };
 
   # Postgres backup
@@ -27,7 +27,7 @@
         # Do not forget to list the extensions you need.
         # Also update pg_upgrade command below with `--new-options "-c shared_preload_libraries='vchord.so'"`
         # if using Immich and vectorchord to ensure new version sees the extension.
-        newPostgres = pkgs.postgresql_17.withPackages (pp: [
+        newPostgres = pkgs.postgresql_18.withPackages (pp: [
           pp.vectorchord
           pp.pgvector
         ]);
